@@ -718,3 +718,14 @@ document.addEventListener("keydown", (e) => {
 // เริ่มสไลด์โชว์
 showSlide();
 startAuto();
+
+// ลงทะเบียน Service Worker + สั่ง cache รูปทั้งอัลบั้มเบื้องหลัง (ใช้ได้เฉพาะ https/localhost)
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").then(reg => {
+      const kick = () => reg.active && reg.active.postMessage("precacheAll");
+      if (reg.active) kick();
+      else navigator.serviceWorker.ready.then(() => reg.active && reg.active.postMessage("precacheAll"));
+    }).catch(err => console.warn("SW register failed:", err));
+  });
+}
