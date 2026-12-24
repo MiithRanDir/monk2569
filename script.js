@@ -667,6 +667,7 @@ const files = [  "IMG_0001.JPG",
 const images = files.map(f => IMG_BASE + f);
 
 let currentIndex = 0;
+let autoTimer = null;
 
 // สร้าง dot indicators
 images.forEach((_, i) => {
@@ -675,36 +676,38 @@ images.forEach((_, i) => {
   dotsContainer.appendChild(dot);
 });
 
-function updateSlide() {
-  slideImg.style.opacity = 0;
-  setTimeout(() => {
-    slideImg.src = images[currentIndex];
-    slideImg.style.opacity = 1;
-    updateDots();
-    if (counterEl) counterEl.textContent = (currentIndex + 1) + " / " + images.length;
-  }, 200);
-}
-
 function updateDots() {
   const dots = dotsContainer.querySelectorAll("span");
-  dots.forEach(dot => dot.classList.remove("active"));
-  dots[currentIndex].classList.add("active");
+  dots.forEach(d => d.classList.remove("active"));
+  if (dots[currentIndex]) dots[currentIndex].classList.add("active");
 }
 
-function nextSlide() {
-  currentIndex = (currentIndex + 1) % images.length;
-  updateSlide();
+function updateCounter() {
+  if (counterEl) counterEl.textContent = (currentIndex + 1) + " / " + images.length;
 }
 
-function prevSlide() {
-  currentIndex = (currentIndex - 1 + images.length) % images.length;
-  updateSlide();
+// โหลดรูปให้เสร็จก่อน แล้วค่อย fade เข้า (กันรูปใหญ่โหลดช้าจนดู "ไม่เปลี่ยน")
+function showSlide() {
+  const src = images[currentIndex];
+  updateDots();
+  updateCounter();
+  slideImg.style.opacity = 0;
+  const done = () => { slideImg.src = src; slideImg.style.opacity = 1; };
+  const pre = new Image();
+  pre.onload = done;
+  pre.onerror = done;
+  pre.src = src;
+  // preload รูปถัดไป/ก่อนหน้า ให้กดแล้วเปลี่ยนทันที
+  new Image().src = images[(currentIndex + 1) % images.length];
+  new Image().src = images[(currentIndex - 1 + images.length) % images.length];
 }
 
-function goToSlide(index) {
-  currentIndex = index;
-  updateSlide();
-}
+function nextSlide() { currentIndex = (currentIndex + 1) % images.length; showSlide(); restartAuto(); }
+function prevSlide() { currentIndex = (currentIndex - 1 + images.length) % images.length; showSlide(); restartAuto(); }
+function goToSlide(i) { currentIndex = i; showSlide(); restartAuto(); }
+
+function startAuto() { autoTimer = setInterval(nextSlide, 5000); }
+function restartAuto() { if (autoTimer) clearInterval(autoTimer); startAuto(); }
 
 // ใช้ปุ่มลูกศรซ้าย/ขวา บนคีย์บอร์ด
 document.addEventListener("keydown", (e) => {
@@ -713,5 +716,5 @@ document.addEventListener("keydown", (e) => {
 });
 
 // เริ่มสไลด์โชว์
-updateSlide();
-setInterval(nextSlide, 5000);
+showSlide();
+startAuto();
