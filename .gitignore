@@ -1,0 +1,8 @@
+# รูปทั้งหมดเก็บบน Cloudflare R2 ไม่ commit ลง repo
+/images/
+/images_/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
