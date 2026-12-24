@@ -1,5 +1,5 @@
 // bowch2569 Service Worker — cache รูปทั้งอัลบั้มเบื้องหลัง + cache-first
-const VERSION = "bowch-v2";
+const VERSION = "bowch-v3";
 const CORE = ["./", "index.html", "style.css", "script.js", "favicon.png", "favicon.ico"];
 
 const IMG_BASE = "https://res.cloudinary.com/miithrandir/image/upload/f_auto,q_auto,c_limit,w_1600,h_1600/bowch2569/";
@@ -693,7 +693,12 @@ async function precacheAll() {
   async function worker() {
     while (i < FILES.length) {
       const idx = i++;
-      try { await cache.add(new Request(IMG_BASE + FILES[idx], { mode: "no-cors" })); } catch (_) {}
+      const url = IMG_BASE + FILES[idx];
+      try {
+        const req = new Request(url, { mode: "no-cors" });
+        const res = await fetch(req);
+        if (res && (res.ok || res.type === "opaque")) await cache.put(req, res);
+      } catch (_) {}
     }
   }
   await Promise.all(Array.from({ length: CONC }, worker));
