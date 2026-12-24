@@ -1,8 +1,8 @@
 // bowch2569 Service Worker — cache รูปทั้งอัลบั้มเบื้องหลัง + cache-first
-const VERSION = "bowch-v1";
+const VERSION = "bowch-v2";
 const CORE = ["./", "index.html", "style.css", "script.js", "favicon.png", "favicon.ico"];
 
-const IMG_BASE = "https://res.cloudinary.com/miithrandir/image/upload/f_auto,q_auto/bowch2569/";
+const IMG_BASE = "https://res.cloudinary.com/miithrandir/image/upload/f_auto,q_auto,c_limit,w_1600,h_1600/bowch2569/";
 const FILES = [    "IMG_0001.JPG",
     "IMG_0002.JPG",
     "IMG_0003.JPG",
