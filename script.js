@@ -3,8 +3,8 @@ const dotsContainer = document.getElementById("dots");
 const counterEl = document.getElementById("counter");
 
 // ==== ฐานของรูปภาพ ====
-// dev ในเครื่อง: "images/"  |  deploy ขึ้น Cloudflare R2: "https://pub-xxxxxxxx.r2.dev/"
-const IMG_BASE = "images/";
+// dev ในเครื่อง: "images/"  |  deploy: Cloudinary CDN (f_auto,q_auto = ส่ง webp + ปรับคุณภาพอัตโนมัติ)
+const IMG_BASE = "https://res.cloudinary.com/miithrandir/image/upload/f_auto,q_auto/bowch2569/";
 
 const files = [  "IMG_0001.JPG",
   "IMG_0002.JPG",
